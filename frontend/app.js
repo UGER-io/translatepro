@@ -2,7 +2,7 @@
 const IS_LOCAL = ['localhost', '127.0.0.1'].includes(window.location.hostname);
 const API_BASE = IS_LOCAL
   ? 'http://localhost:8000'
-  : 'https://KOYEB_APP_URL_BURAYA'; // Deploy sonrası Koyeb URL'si girilecek
+  : 'https://right-hadria-unitycore-66d766c8.koyeb.app';
 
 const API_URL       = `${API_BASE}/translate`;
 const OCR_URL       = `${API_BASE}/extract-text`;
