@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6c63ff" />
+  <meta name="description" content="Çift Tonlu AI Çeviri Uygulaması" />
+  <title>TranslatePRO</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="#6c63ff"/>
+          <path d="M8 10h7M11.5 10v8M16 10c0 0 4 1 4 4s-4 4-4 4h5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>TranslatePRO</span>
+      </div>
+      <p class="tagline">AI destekli çift tonlu çeviri</p>
+    </header>
+
+    <main>
+      <div class="card">
+        <!-- Options Row -->
+        <div class="options-row">
+          <div class="option-group">
+            <label>Hedef Dil</label>
+            <div class="toggle-group" id="lang-toggle">
+              <button class="toggle-btn active" data-value="english">🇬🇧 İngilizce</button>
+              <button class="toggle-btn" data-value="german">🇩🇪 Almanca</button>
+              <button class="toggle-btn" data-value="turkish">🇹🇷 Türkçe</button>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <label>Ton</label>
+            <div class="toggle-group" id="tone-toggle">
+              <button class="toggle-btn active" data-value="casual">😊 Samimi</button>
+              <button class="toggle-btn" data-value="semi-formal">💼 Yarı Resmi</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="textarea-wrapper">
+          <div class="textarea-toolbar">
+            <span class="toolbar-label">Metin</span>
+            <div class="img-btn-group">
+              <!-- Dosyadan -->
+              <label class="img-upload-btn" id="img-upload-label" title="Bilgisayardan görsel seç">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="21 15 16 10 5 21"/>
+                </svg>
+                <span id="img-btn-text">Dosya</span>
+                <input type="file" id="img-input" accept="image/*" hidden />
+              </label>
+              <!-- URL -->
+              <button class="img-upload-btn" id="img-url-btn" title="URL'den görsel yükle">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                </svg>
+                URL
+              </button>
+              <!-- Pano -->
+              <button class="img-upload-btn" id="img-paste-btn" title="Panodan görsel yapıştır (Ctrl+V)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                  <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                </svg>
+                Pano
+              </button>
+            </div>
+          </div>
+          <!-- URL giriş satırı -->
+          <div class="url-input-row" id="url-input-row" hidden>
+            <input type="url" id="img-url-input" placeholder="https://example.com/image.jpg" />
+            <button id="img-url-go-btn">Yükle</button>
+            <button id="img-url-cancel-btn">✕</button>
+          </div>
+          <textarea
+            id="input-text"
+            placeholder="Çevirmek istediğiniz metni buraya yazın..."
+            rows="5"
+            maxlength="2000"
+          ></textarea>
+          <span class="char-count"><span id="char-num">0</span> / 2000</span>
+        </div>
+
+        <!-- Image preview -->
+        <div id="img-preview-wrap" hidden>
+          <img id="img-preview" alt="Yüklenen görsel" />
+          <button id="img-clear-btn" title="Görseli kaldır">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <!-- Translate Button -->
+        <button class="translate-btn" id="translate-btn">
+          <span class="btn-text">Çevir</span>
+          <span class="btn-spinner" hidden>
+            <svg class="spinner" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="60" stroke-dashoffset="20"/></svg>
+          </span>
+        </button>
+
+        <!-- Output Area -->
+        <div class="output-section" id="output-section" hidden>
+          <div class="output-meta" id="output-label"></div>
+          <div class="variants-row" id="variants-row">
+            <div class="variant-card" id="variant-1">
+              <div class="variant-header">
+                <span class="variant-badge">Seçenek 1</span>
+                <button class="copy-btn" data-variant="1" title="Kopyala">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>Kopyala</span>
+                </button>
+              </div>
+              <div class="variant-text" id="output-text-1"></div>
+            </div>
+            <div class="variant-card" id="variant-2">
+              <div class="variant-header">
+                <span class="variant-badge">Seçenek 2</span>
+                <button class="copy-btn" data-variant="2" title="Kopyala">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>Kopyala</span>
+                </button>
+              </div>
+              <div class="variant-text" id="output-text-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Error -->
+        <div class="error-box" id="error-box" hidden></div>
+      </div>
+    </main>
+
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
