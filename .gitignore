@@ -19,6 +19,7 @@ env/
 *.log
 *.txt
 !requirements.txt
+!runtime.txt
 
 # OS
 .DS_Store
